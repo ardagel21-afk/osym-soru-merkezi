@@ -1,0 +1,1837 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; worker-src 'self' blob:;">
+  <title>ÖSYM Soru Merkezi</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Sol Menü (Sidebar) -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">ÖSYM</span>
+          <span class="brand-subtitle">Soru Merkezi</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-btn active" data-section="home">
+          <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+          </svg>
+          <span>Ana Sayfa</span>
+        </button>
+
+        <button class="nav-btn" data-section="solve">
+          <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polygon points="10 8 16 12 10 16 10 8"></polygon>
+          </svg>
+          <span>Soru Çöz</span>
+        </button>
+
+        <button class="nav-btn" data-section="manage">
+          <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="9" y1="3" x2="9" y2="21"></line>
+            <path d="M14 9h4"></path>
+            <path d="M14 15h4"></path>
+          </svg>
+          <span>Soru Yönetimi</span>
+        </button>
+
+        <button class="nav-btn" data-section="archive">
+          <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+          </svg>
+          <span>Soru Arşivi</span>
+        </button>
+
+        <button class="nav-btn" data-section="extractor">
+          <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+          </svg>
+          <span>Soru Aktar</span>
+        </button>
+
+        <button class="nav-btn" data-section="mistakes">
+          <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="15" y1="9" x2="9" y2="15"></line>
+            <line x1="9" y1="9" x2="15" y2="15"></line>
+          </svg>
+          <span>Yanlışlarım</span>
+        </button>
+
+        <button class="nav-btn" data-section="favorites">
+          <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+          </svg>
+          <span>Favorilerim</span>
+        </button>
+
+        <button class="nav-btn" data-section="statistics">
+          <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="20" x2="18" y2="10"></line>
+            <line x1="12" y1="20" x2="12" y2="4"></line>
+            <line x1="6" y1="20" x2="6" y2="14"></line>
+          </svg>
+          <span>İstatistikler</span>
+        </button>
+
+        <button class="nav-btn" data-section="settings">
+          <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+          <span>Ayarlar</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="system-status">
+          <span class="status-dot"></span>
+          <span class="status-label">Çevrimdışı Mod</span>
+        </div>
+        <div class="version-label" id="appVersion">v1.0.0</div>
+      </div>
+    </aside>
+
+    <!-- Ana İçerik Alanı -->
+    <main class="main-content">
+      <!-- 1. Ana Sayfa -->
+      <section id="section-home" class="view-section active">
+        <header class="section-header">
+          <h1 class="page-title">ÖSYM Soru Merkezi</h1>
+          <p class="page-subtitle">Çevrimdışı ve ücretsiz ÖSYM sınav hazırlık ve soru çözme masaüstü uygulaması</p>
+        </header>
+
+        <div class="home-grid">
+          <div class="info-card">
+            <div class="card-icon blue">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polygon points="10 8 16 12 10 16 10 8"></polygon>
+              </svg>
+            </div>
+            <h3>Soru Çözümü</h3>
+            <p>Soru Çöz bölümünden hedeflediğiniz ders veya sınav kategorisinde pratik yapabileceksiniz.</p>
+          </div>
+
+          <div class="info-card">
+            <div class="card-icon amber">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="15" y1="9" x2="9" y2="15"></line>
+                <line x1="9" y1="9" x2="15" y2="15"></line>
+              </svg>
+            </div>
+            <h3>Hata Odaklı Tekrar</h3>
+            <p>Yanlış çözdüğünüz sorular otomatik kaydedilecek, eksiklerinizi hedefli şekilde kapatacaksınız.</p>
+          </div>
+
+          <div class="info-card">
+            <div class="card-icon green">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              </svg>
+            </div>
+            <h3>Çevrimdışı Güvenilirlik</h3>
+            <p>İnternet bağlantısına ihtiyaç duymadan, tüm verileriniz tamamen yerel olarak bilgisayarınızda saklanır.</p>
+          </div>
+        </div>
+
+        <div class="status-banner">
+          <div class="status-banner-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="8" x2="12" y2="12"></line>
+              <line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>
+          </div>
+          <div class="status-banner-content">
+            <strong>Temel Altyapı Hazır</strong>
+            <p>Uygulama iskeleti başarıyla oluşturuldu. Sonraki aşamada yerel SQLite veritabanı ve soru arşivi entegre edilecektir.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Soru Çöz -->
+      <section id="section-solve" class="view-section">
+        <header class="section-header">
+          <h1 class="page-title">Soru Çöz</h1>
+          <p class="page-subtitle">Sınav, yıl ve ders bazlı soru çözüm modülü</p>
+        </header>
+
+        <!-- Filtre Paneli -->
+        <div class="filters-card">
+          <div class="filters-header">
+            <div class="filters-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+              </svg>
+              <span>Soru Filtreleri</span>
+            </div>
+            <button id="btnResetFilters" class="btn-text" title="Filtreleri Sıfırla">Sıfırla</button>
+          </div>
+          <div class="filters-grid">
+            <div class="filter-group">
+              <label for="filterExamType" class="filter-label">Sınav Türü</label>
+              <select id="filterExamType" class="filter-select">
+                <option value="">Sınav Türü Seçin</option>
+                <option value="YKS">YKS (Yükseköğretim Kurumları Sınavı)</option>
+                <option value="KPSS">KPSS (Kamu Personel Seçme Sınavı)</option>
+                <option value="MSU">MSÜ (Milli Savunma Üniversitesi)</option>
+                <option value="DGS">DGS (Dikey Geçiş Sınavı)</option>
+                <option value="ALES">ALES (Akademik Personel ve Lisansüstü Eğt.)</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label for="filterSession" class="filter-label">Sınav / Oturum</label>
+              <select id="filterSession" class="filter-select" disabled>
+                <option value="">Önce Sınav Türü Seçin</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label for="filterYear" class="filter-label">Yıl</label>
+              <select id="filterYear" class="filter-select" disabled>
+                <option value="">Önce Sınav Türü Seçin</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label for="filterSubject" class="filter-label">Ders</label>
+              <select id="filterSubject" class="filter-select" disabled>
+                <option value="">Önce Sınav Türü Seçin</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label for="filterTopic" class="filter-label">Konu</label>
+              <select id="filterTopic" class="filter-select" disabled>
+                <option value="">Önce Ders Seçin</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label for="filterSubtopic" class="filter-label">Alt Konu</label>
+              <select id="filterSubtopic" class="filter-select" disabled>
+                <option value="">Önce Konu Seçin</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Soru Alanı: Boş Durum (Empty State) -->
+        <div id="solveEmptyState" class="empty-state">
+          <div class="empty-icon">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="8" x2="12" y2="12"></line>
+              <line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>
+          </div>
+          <h2 id="solveEmptyTitle">Bu filtrelerde henüz soru bulunmuyor.</h2>
+          <p id="solveEmptySubtitle">Seçili kriterlere uygun soru kaydı yer almıyor veya veritabanına henüz soru paketi yüklenmedi.</p>
+        </div>
+
+        <!-- Soru Kartı (Soru Varsa Görüntülenir) -->
+        <div id="solveQuestionCard" class="question-card" style="display: none;">
+          <div class="question-header">
+            <div class="question-meta-badges">
+              <span class="meta-badge" id="badgeExam">TYT</span>
+              <span class="meta-badge" id="badgeYear">2024</span>
+              <span class="meta-badge" id="badgeSubject">Türkçe</span>
+              <span class="meta-badge-subtle" id="badgeTopic">Paragrafta Anlam</span>
+              <span class="meta-badge-subtle" id="badgeSource" style="display: none;"></span>
+            </div>
+            <div class="question-header-actions">
+              <span class="question-counter" id="questionCounter">Soru 1 / 1</span>
+              <button id="btnToggleFavorite" class="btn-icon-fav" title="Favorilere Ekle">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="question-body">
+            <div class="question-text" id="questionText"></div>
+            <!-- Soru Şekil / Grafik Alanı (Phase 15) -->
+            <div class="question-figure-container" id="questionFigureContainer" style="display: none;">
+              <img id="questionFigureImg" class="question-figure-img" alt="Soru Şekil veya Grafiği">
+            </div>
+            <div class="question-options" id="questionOptions"></div>
+          </div>
+
+          <!-- Cevap Sonuç ve Açıklama Paneli -->
+          <div class="answer-feedback" id="answerFeedback" style="display: none;">
+            <div class="feedback-banner" id="feedbackBanner">
+              <div class="feedback-icon" id="feedbackIcon"></div>
+              <div class="feedback-text" id="feedbackText"></div>
+            </div>
+            <div class="solution-box" id="solutionBox" style="display: none;">
+              <div class="solution-title">Çözüm ve Açıklama</div>
+              <div class="solution-content" id="solutionContent"></div>
+            </div>
+          </div>
+
+          <div class="question-footer">
+            <div class="footer-left">
+              <button id="btnSubmitAnswer" class="btn btn-primary" disabled>Cevapla</button>
+              <button id="btnRetryQuestion" class="btn btn-secondary" style="display: none;">Tekrar Çöz</button>
+            </div>
+            <div class="footer-right">
+              <button id="btnPrevQuestion" class="btn btn-outline" disabled>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+                <span>Önceki</span>
+              </button>
+              <button id="btnNextQuestion" class="btn btn-outline" disabled>
+                <span>Sonraki</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2.2 Soru Yönetimi (Phase 13) -->
+      <section id="section-manage" class="view-section">
+        <header class="section-header section-header-flex">
+          <div>
+            <h1 class="page-title">Soru Yönetimi</h1>
+            <p class="page-subtitle">Veritabanındaki kayıtlı soruları listeleyin, arayın, düzenleyin veya güvenle silin</p>
+          </div>
+          <div style="display: flex; gap: 10px; align-items: center;">
+            <span class="meta-badge" id="manageTotalCountBadge">0 Soru</span>
+            <button id="btnRefreshManageList" class="btn btn-outline" title="Listeyi Yenile">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M23 4v6h-6"></path>
+                <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+              </svg>
+              <span>Yenile</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Filtre ve Arama Çubuğu -->
+        <div class="filter-panel" style="margin-bottom: 20px;">
+          <div class="filter-row" style="display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-end;">
+            <!-- Arama Kutusu -->
+            <div class="filter-group" style="flex: 2; min-width: 220px;">
+              <label for="manageSearchInput" class="filter-label">Soru Metninde Ara</label>
+              <div style="position: relative; display: flex; align-items: center;">
+                <input type="text" id="manageSearchInput" class="form-input" placeholder="Metin, formül veya kaynak ara..." style="padding-left: 32px;">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="position: absolute; left: 10px; color: var(--text-muted); pointer-events: none;">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Sınav Türü -->
+            <div class="filter-group" style="flex: 1; min-width: 130px;">
+              <label for="manageFilterExam" class="filter-label">Sınav Türü</label>
+              <select id="manageFilterExam" class="filter-select">
+                <option value="">Tüm Sınavlar</option>
+                <option value="KPSS">KPSS</option>
+                <option value="YKS">YKS (TYT / AYT)</option>
+                <option value="TYT">TYT</option>
+                <option value="AYT">AYT</option>
+                <option value="MSU">MSÜ</option>
+                <option value="DGS">DGS</option>
+                <option value="ALES">ALES</option>
+              </select>
+            </div>
+
+            <!-- Yıl -->
+            <div class="filter-group" style="flex: 1; min-width: 110px;">
+              <label for="manageFilterYear" class="filter-label">Yıl</label>
+              <select id="manageFilterYear" class="filter-select">
+                <option value="">Tüm Yıllar</option>
+              </select>
+            </div>
+
+            <!-- Ders -->
+            <div class="filter-group" style="flex: 1; min-width: 140px;">
+              <label for="manageFilterSubject" class="filter-label">Ders</label>
+              <select id="manageFilterSubject" class="filter-select">
+                <option value="">Tüm Dersler</option>
+              </select>
+            </div>
+
+            <!-- Konu -->
+            <div class="filter-group" style="flex: 1; min-width: 140px;">
+              <label for="manageFilterTopic" class="filter-label">Konu</label>
+              <select id="manageFilterTopic" class="filter-select" disabled>
+                <option value="">Tüm Konular</option>
+              </select>
+            </div>
+
+            <!-- Temizle Butonu -->
+            <div class="filter-group" style="align-self: flex-end;">
+              <button id="btnResetManageFilters" class="btn btn-outline" style="height: 38px;">Filtreleri Temizle</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Soru Listesi Konteyneri -->
+        <div id="manageQuestionsList" class="items-list">
+          <!-- Dinamik Kartlar JS ile doldurulacak -->
+        </div>
+
+        <!-- Boş Durum Göstergesi -->
+        <div id="manageEmptyState" class="empty-state" style="display: none;">
+          <svg class="empty-icon" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M16 16s-1.5-2-4-2-4 2-4 2"></path>
+            <line x1="9" y1="9" x2="9.01" y2="9"></line>
+            <line x1="15" y1="9" x2="15.01" y2="9"></line>
+          </svg>
+          <div class="empty-title" id="manageEmptyTitle">Kayıtlı Soru Bulunamadı</div>
+          <p class="empty-subtitle" id="manageEmptySubtitle">Seçili filtre veya arama kriterlerine uyan soru mevcut değil.</p>
+        </div>
+      </section>
+
+      <!-- 2.5 Soru Arşivi -->
+      <section id="section-archive" class="view-section">
+        <header class="section-header section-header-flex">
+          <div>
+            <h1 class="page-title">Soru Arşivi</h1>
+            <p class="page-subtitle">ÖSYM soru kitapçıklarının PDF arşiv ve kaynak yönetimi</p>
+          </div>
+          <div style="display: flex; gap: 10px;">
+            <button id="btnGoToExtractor" class="btn btn-secondary">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+              </svg>
+              <span>Soru Aktar</span>
+            </button>
+            <button id="btnOpenAddPdfModal" class="btn btn-primary">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+              <span>PDF Kitapçığı Ekle</span>
+            </button>
+          </div>
+        </header>
+
+        <div class="info-alert-banner">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="16" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+          </svg>
+          <div>
+            <strong>Güvenli PDF Arşivi:</strong> Eklenen PDF belgeleri kaynak koddan bağımsız olarak uygulama veri klasöründe saklanır ve SHA-256 kriptografik özeti ile mükerrerlik kontrolü yapılır. İleriki aşamada bu belgelerden soru aktarımı yapılacaktır.
+          </div>
+        </div>
+
+        <div id="archiveEmptyState" class="empty-state">
+          <div class="empty-icon">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="12" y1="18" x2="12" y2="12"></line>
+              <line x1="9" y1="15" x2="15" y2="15"></line>
+            </svg>
+          </div>
+          <h2>Arşivde Henüz PDF Bulunmuyor</h2>
+          <p>Bilgisayarınızdaki resmi ÖSYM soru kitapçığı PDF'lerini arşivlemek için yukarıdaki "PDF Kitapçığı Ekle" düğmesini kullanabilirsiniz.</p>
+        </div>
+
+        <div id="archiveList" class="items-list" style="display: none;"></div>
+      </section>
+
+      <!-- Soru Aktarım ve Doğrulama Ekranı (Phase 6) -->
+      <section id="section-extractor" class="view-section">
+        <header class="section-header section-header-flex">
+          <div>
+            <h1 class="page-title">Soru Aktar ve Doğrula</h1>
+            <p class="page-subtitle">PDF soru kitapçıklarını sayfa sayfa görüntüleyin, soruları ve seçenekleri insan denetimiyle veritabanına kaydedin</p>
+          </div>
+          <button id="btnBackToArchiveFromExtractor" class="btn btn-outline">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+            <span>Arşive Dön</span>
+          </button>
+        </header>
+
+        <div class="extractor-container">
+          <div class="extractor-layout">
+            <!-- Sol Kolon: PDF Görüntüleyici -->
+            <div class="extractor-pdf-col">
+              <div class="pdf-select-box">
+                <div class="pdf-select-row">
+                  <select id="extractPdfSelect" class="filter-select" style="flex: 1;">
+                    <option value="">-- Arşivden PDF Kitapçığı Seçin --</option>
+                  </select>
+                  <button id="btnRefreshPdfList" class="btn-tool" title="Kitapçık Listesini Yenile">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M23 4v6h-6"></path>
+                      <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+                    </svg>
+                  </button>
+                </div>
+                <div class="pdf-meta-badges" id="extractPdfMetaBadges" style="display: none;">
+                  <span class="meta-badge" id="badgeExtractExamType">YKS</span>
+                  <span class="meta-badge" id="badgeExtractYear">2024</span>
+                  <span class="meta-badge-subtle" id="badgeExtractSession">TYT</span>
+                  <span class="meta-badge-subtle" id="badgeExtractPages">0 Sayfa</span>
+                </div>
+
+                <!-- Otomatik Soru Çıkarma Kontrolleri (Phase 7 & 8) -->
+                <div class="auto-extract-panel" id="autoExtractPanel">
+                  <div class="auto-extract-row">
+                    <div class="auto-extract-pages-wrap">
+                      <label class="auto-extract-label">Sayfalar:</label>
+                      <input type="number" id="extractPageRangeStart" class="auto-range-input" min="1" placeholder="İlk">
+                      <span style="color: var(--text-muted);">-</span>
+                      <input type="number" id="extractPageRangeEnd" class="auto-range-input" min="1" placeholder="Son">
+                    </div>
+                    <button type="button" id="btnStartAutoExtract" class="btn btn-primary btn-sm" disabled style="flex: 1; justify-content: center; gap: 6px;">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                      </svg>
+                      <span>Otomatik Soruları Çıkar</span>
+                    </button>
+                    <button type="button" id="btnCancelAutoExtract" class="btn btn-outline btn-sm" style="display: none; color: #f87171;">Durdur</button>
+                  </div>
+                  <div style="display: flex; align-items: center; justify-content: space-between; font-size: 11.5px; margin-top: 2px;">
+                    <label style="display: flex; align-items: center; gap: 6px; cursor: pointer; color: var(--text-secondary);">
+                      <input type="checkbox" id="chkEnableOcr" checked>
+                      <span>Taranmış Sayfalarda Çevrimdışı OCR Kullan</span>
+                    </label>
+                    <span id="ocrStatusBadge" style="color: #34d399; font-size: 11px;">● OCR Hazır</span>
+                  </div>
+                  <div id="autoExtractStatusBox" class="auto-extract-status-box" style="display: none;"></div>
+                  <div class="storage-progress-bar" id="autoExtractProgressWrap" style="display: none; height: 6px; margin-top: 4px;">
+                    <div class="storage-progress-fill" id="autoExtractProgressFill" style="width: 0%;"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- PDF Navigasyon Toolbar -->
+              <div class="pdf-toolbar">
+                <div class="pdf-toolbar-group">
+                  <button id="btnPdfPrev" class="btn-tool" disabled title="Önceki Sayfa">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <polyline points="15 18 9 12 15 6"></polyline>
+                    </svg>
+                  </button>
+                  <div class="pdf-page-indicator">
+                    <span>Sayfa</span>
+                    <input type="number" id="pdfPageInput" class="pdf-page-input" min="1" value="1" disabled>
+                    <span>/ <strong id="pdfTotalPages">0</strong></span>
+                  </div>
+                  <button id="btnPdfNext" class="btn-tool" disabled title="Sonraki Sayfa">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                  </button>
+                </div>
+
+                <div class="pdf-toolbar-group">
+                  <button id="btnPdfZoomOut" class="btn-tool" disabled title="Uzaklaştır">-</button>
+                  <button id="btnPdfZoomFit" class="btn-tool" disabled title="Sığdır">%100</button>
+                  <button id="btnPdfZoomIn" class="btn-tool" disabled title="Yakınlaştır">+</button>
+                  <button id="btnSyncPageToForm" class="btn-tool" disabled title="Bu sayfa numarasını sağdaki forma aktar">Sayfayı Forma Yaz</button>
+                  <button id="btnToggleCropMode" class="btn-tool" disabled title="PDF üzerinden şekil, grafik veya tablo kırp" style="color: #38bdf8;">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M6.13 1L6 16a2 2 0 0 0 2 2h15"></path>
+                      <path d="M1 6.13L16 6a2 2 0 0 1 2 2v15"></path>
+                    </svg>
+                    <span>Görsel Kırp</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- PDF Canvas Görüntüleme Alanı -->
+              <div class="pdf-canvas-container" id="pdfCanvasContainer">
+                <!-- Kırpma Yüzen Kontrol Çubuğu -->
+                <div id="cropFloatingBar" class="crop-floating-bar" style="display: none;">
+                  <span class="crop-hint-text">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <line x1="12" y1="16" x2="12" y2="12"></line>
+                      <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                    </svg>
+                    Fare ile kırpmak istediğiniz şeklin etrafını seçin
+                  </span>
+                  <div class="crop-bar-actions">
+                    <button type="button" id="btnClearCropSelection" class="btn btn-outline btn-sm">Temizle</button>
+                    <button type="button" id="btnPreviewCropped" class="btn btn-primary btn-sm" disabled>Kırp ve Önizle</button>
+                    <button type="button" id="btnCancelCropMode" class="btn btn-outline btn-sm" style="color: #f87171;">Kırpmayı Kapat</button>
+                  </div>
+                </div>
+
+                <!-- Kırpma Dikdörtgen Seçim Çerçevesi -->
+                <div id="cropSelectionBox" class="crop-selection-box" style="display: none;"></div>
+
+                <div id="pdfViewerLoading" class="pdf-loading-overlay" style="display: none;">
+                  <div class="status-dot" style="width: 12px; height: 12px;"></div>
+                  <span>PDF Sayfası İşleniyor...</span>
+                </div>
+                <div id="pdfViewerError" class="pdf-error-box" style="display: none; width: 100%;"></div>
+                <div id="pdfNoSelectState" class="pdf-empty-box">
+                  <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                    <polyline points="14 2 14 8 20 8"></polyline>
+                  </svg>
+                  <p>Lütfen yukarıdaki listeden incelemek istediğiniz bir PDF kitapçığı seçin.</p>
+                </div>
+                <canvas id="pdfCanvas" class="pdf-canvas" style="display: none;"></canvas>
+              </div>
+            </div>
+
+            <!-- Sağ Kolon: Soru Bilgileri ve Taslak Havuzu -->
+            <div class="extractor-form-col">
+              <div class="extractor-tabs">
+                <button type="button" id="tabBtnManualForm" class="extractor-tab active">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                  </svg>
+                  <span>Manuel Form</span>
+                </button>
+                <button type="button" id="tabBtnStagingList" class="extractor-tab">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="9 11 12 14 22 4"></polyline>
+                    <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                  </svg>
+                  <span>Otomatik Taslaklar</span>
+                  <span class="tab-count-badge" id="stagingCountBadge">0</span>
+                </button>
+              </div>
+
+              <!-- 1. Sekme: Manuel Tekli Soru Formu -->
+              <div id="containerManualForm" class="extractor-subview">
+                <div class="form-subhead">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                  </svg>
+                  <span>Soru ve Kategori Bilgileri</span>
+                </div>
+
+              <!-- Sınav Türü, Oturum, Yıl -->
+              <div class="form-grid">
+                <div class="filter-group">
+                  <label for="extractExamType" class="filter-label">Sınav Türü *</label>
+                  <select id="extractExamType" class="filter-select">
+                    <option value="">Seçiniz...</option>
+                    <option value="YKS">YKS (TYT / AYT)</option>
+                    <option value="TYT">TYT</option>
+                    <option value="AYT">AYT</option>
+                    <option value="KPSS">KPSS</option>
+                    <option value="MSU">MSÜ</option>
+                    <option value="DGS">DGS</option>
+                    <option value="ALES">ALES</option>
+                  </select>
+                </div>
+
+                <div class="filter-group">
+                  <label for="extractSession" class="filter-label">Sınav / Oturum Adı</label>
+                  <input type="text" id="extractSession" class="form-input" placeholder="Örn: TYT, Alan Yetenek, vb.">
+                </div>
+
+                <div class="filter-group">
+                  <label for="extractYear" class="filter-label">Sınav Yılı *</label>
+                  <input type="number" id="extractYear" class="form-input" min="2000" max="2100" placeholder="2024">
+                </div>
+              </div>
+
+              <!-- Ders ve Konu Seçimi (Dinamik / Bağlı) -->
+              <div class="form-grid">
+                <div class="filter-group">
+                  <div class="label-action-row">
+                    <label for="extractSubject" class="filter-label">Ders *</label>
+                    <button type="button" id="btnOpenAddSubjectModal" class="btn-mini-add">+ Yeni Ders</button>
+                  </div>
+                  <select id="extractSubject" class="filter-select">
+                    <option value="">Önce Sınav Türü Seçin</option>
+                  </select>
+                </div>
+
+                <div class="filter-group">
+                  <div class="label-action-row">
+                    <label for="extractTopic" class="filter-label">Konu</label>
+                    <button type="button" id="btnOpenAddTopicModal" class="btn-mini-add">+ Yeni Konu</button>
+                  </div>
+                  <select id="extractTopic" class="filter-select" disabled>
+                    <option value="">Önce Ders Seçin</option>
+                  </select>
+                </div>
+
+                <div class="filter-group">
+                  <label for="extractSubtopic" class="filter-label">Alt Konu (Opsiyonel)</label>
+                  <select id="extractSubtopic" class="filter-select" disabled>
+                    <option value="">Önce Konu Seçin</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Soru ve Sayfa Numarası -->
+              <div class="form-grid">
+                <div class="filter-group">
+                  <label for="extractQuestionNum" class="filter-label">Orijinal Soru No *</label>
+                  <input type="number" id="extractQuestionNum" class="form-input" min="1" placeholder="Örn: 1">
+                </div>
+                <div class="filter-group">
+                  <label for="extractPageNum" class="filter-label">Kaynak PDF Sayfa No</label>
+                  <input type="number" id="extractPageNum" class="form-input" min="1" placeholder="Örn: 1">
+                </div>
+              </div>
+
+              <!-- Mükerrer Kontrol Bildirim Kutusu -->
+              <div id="duplicateAlertBox" class="duplicate-warning-banner" style="display: none;">
+                <div class="duplicate-warning-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                    <line x1="12" y1="9" x2="12" y2="13"></line>
+                    <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                  </svg>
+                </div>
+                <div class="duplicate-warning-content">
+                  <strong>Muhtemel Mükerrer Soru Uyarısı</strong>
+                  <p id="duplicateAlertText"></p>
+                </div>
+              </div>
+
+              <!-- Soru Metni -->
+              <div class="filter-group">
+                <label for="extractQuestionText" class="filter-label">Soru Metni *</label>
+                <textarea id="extractQuestionText" class="form-textarea" rows="4" placeholder="Soru kökünü ve metnini buraya yazın veya yapıştırın..."></textarea>
+              </div>
+
+              <!-- Bağlı Görsel Alanı (Phase 15) -->
+              <div class="filter-group" id="extractFigureGroup" style="display: none;">
+                <label class="filter-label">Bağlı Şekil / Grafik / Harita Görseli</label>
+                <div class="figure-preview-row">
+                  <img id="extractFigureImg" class="figure-thumbnail" alt="Form Görseli">
+                  <div style="display: flex; flex-direction: column; gap: 6px; flex: 1;">
+                    <span id="extractFigureName" style="font-size: 12px; color: var(--text-secondary); word-break: break-all;"></span>
+                    <button type="button" id="btnRemoveExtractFigure" class="btn btn-outline btn-sm" style="color: #f87171; align-self: flex-start; padding: 4px 10px;">Görseli Kaldır</button>
+                  </div>
+                </div>
+                <input type="hidden" id="extractImagePath">
+              </div>
+
+              <!-- Seçenekler (A - E) -->
+              <div class="filter-group">
+                <div class="label-action-row">
+                  <label class="filter-label">Seçenekler ve Doğru Cevap *</label>
+                  <span style="font-size: 11.5px; color: var(--text-muted);">Doğru şıkkı sağdaki radyo düğmesiyle işaretleyin</span>
+                </div>
+                <div class="options-input-list">
+                  <div class="option-input-row" id="optionRowA">
+                    <span class="option-badge-label">A</span>
+                    <input type="text" id="extractOptionA" class="option-text-input" placeholder="A seçeneği metni...">
+                    <label class="correct-selector-label">
+                      <input type="radio" name="extractCorrectAnswer" value="A">
+                      <span>Doğru</span>
+                    </label>
+                  </div>
+
+                  <div class="option-input-row" id="optionRowB">
+                    <span class="option-badge-label">B</span>
+                    <input type="text" id="extractOptionB" class="option-text-input" placeholder="B seçeneği metni...">
+                    <label class="correct-selector-label">
+                      <input type="radio" name="extractCorrectAnswer" value="B">
+                      <span>Doğru</span>
+                    </label>
+                  </div>
+
+                  <div class="option-input-row" id="optionRowC">
+                    <span class="option-badge-label">C</span>
+                    <input type="text" id="extractOptionC" class="option-text-input" placeholder="C seçeneği metni...">
+                    <label class="correct-selector-label">
+                      <input type="radio" name="extractCorrectAnswer" value="C">
+                      <span>Doğru</span>
+                    </label>
+                  </div>
+
+                  <div class="option-input-row" id="optionRowD">
+                    <span class="option-badge-label">D</span>
+                    <input type="text" id="extractOptionD" class="option-text-input" placeholder="D seçeneği metni...">
+                    <label class="correct-selector-label">
+                      <input type="radio" name="extractCorrectAnswer" value="D">
+                      <span>Doğru</span>
+                    </label>
+                  </div>
+
+                  <div class="option-input-row" id="optionRowE">
+                    <span class="option-badge-label">E</span>
+                    <input type="text" id="extractOptionE" class="option-text-input" placeholder="E seçeneği metni...">
+                    <label class="correct-selector-label">
+                      <input type="radio" name="extractCorrectAnswer" value="E">
+                      <span>Doğru</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Çözüm Açıklaması -->
+              <div class="filter-group">
+                <label for="extractSolutionText" class="filter-label">Çözüm ve Açıklama (İsteğe Bağlı)</label>
+                <textarea id="extractSolutionText" class="form-textarea" rows="2" placeholder="Sorunun çözüm açıklaması, formülü veya püf noktası..."></textarea>
+              </div>
+
+              <!-- Form Hata / Bilgilendirme -->
+              <div id="extractFormStatus" class="form-status" style="display: none;"></div>
+
+              <!-- Form Eylemleri -->
+              <div style="display: flex; gap: 10px; align-items: center; justify-content: flex-end; flex-wrap: wrap; margin-top: 6px;">
+                <button type="button" id="btnResetExtractForm" class="btn btn-outline">Temizle</button>
+                <button type="button" id="btnReviewExtractQuestion" class="btn btn-primary">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M9 11l3 3L22 4"></path>
+                    <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                  </svg>
+                  <span>Özeti İncele ve Kaydet</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- 2. Sekme: Otomatik Taslak Havuzu ve Doğrulama (Phase 7) -->
+            <div id="containerStagingList" class="extractor-subview" style="display: none;">
+              <!-- Üst Özet ve Toplu Atama Barı -->
+              <div class="staging-header-card" id="stagingSummaryCard" style="display: none;">
+                <div class="staging-metrics-row">
+                  <div class="staging-metric">
+                    <span class="metric-label">Toplam Taslak:</span>
+                    <strong id="stgTotalCount">0</strong>
+                  </div>
+                  <div class="staging-metric">
+                    <span class="metric-label" style="color: #34d399;">Onaya Hazır (Güvenilir):</span>
+                    <strong id="stgReliableCount" style="color: #34d399;">0</strong>
+                  </div>
+                  <div class="staging-metric">
+                    <span class="metric-label" style="color: #f87171;">İnceleme Gerektiren:</span>
+                    <strong id="stgReviewNeededCount" style="color: #f87171;">0</strong>
+                  </div>
+                  <div class="staging-metric">
+                    <span class="metric-label">Dijital Sayfa:</span>
+                    <strong id="stgDigitalPages">0</strong>
+                  </div>
+                  <div class="staging-metric">
+                    <span class="metric-label">Taranmış / OCR:</span>
+                    <strong id="stgScannedPages">0</strong>
+                  </div>
+                  <div class="staging-metric">
+                    <span class="metric-label">Cevap Anahtarı:</span>
+                    <strong id="stgAnswerKeyCount">0</strong>
+                  </div>
+                </div>
+
+                <!-- Taranmış Sayfa Bildirimi -->
+                <div id="stgScannedAlert" class="staging-ocr-notice" style="display: none;">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="8" x2="12" y2="12"></line>
+                    <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                  </svg>
+                  <span>Taranmış Sayfa Uyarısı: Kitapçıkta seçilebilir metin katmanı olmayan sayfalar tespit edildi. Bu sayfalardaki sorular için çevrimdışı OCR entegrasyonu gerekmektedir.</span>
+                </div>
+
+                <!-- Toplu Kategori Atama ve Eylem Araçları -->
+                <div class="staging-bulk-tools">
+                  <div class="bulk-tools-title">
+                    <span>Tüm Taslaklara Toplu Kategori Belirle:</span>
+                  </div>
+                  <div class="bulk-tools-row">
+                    <select id="stgBulkSubjectSelect" class="filter-select" style="flex: 1.2;">
+                      <option value="">-- Tümüne Ders Ata --</option>
+                    </select>
+                    <select id="stgBulkTopicSelect" class="filter-select" style="flex: 1.2;" disabled>
+                      <option value="">-- Tümüne Konu Ata --</option>
+                    </select>
+                    <button type="button" id="btnApplyBulkCategory" class="btn btn-outline btn-sm">Tümüne Uygula</button>
+                    <button type="button" id="btnStgOpenAddSubjectModal" class="btn btn-tool btn-sm" title="Yeni Ders Ekle">+ Yeni Ders</button>
+                    <button type="button" id="btnStgOpenAddTopicModal" class="btn btn-tool btn-sm" title="Yeni Konu Ekle">+ Yeni Konu</button>
+                  </div>
+                  <div class="bulk-actions-row">
+                    <button type="button" id="btnApproveAllValidStaging" class="btn btn-primary btn-sm">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                      </svg>
+                      <span>Geçerli Tüm Taslakları Onayla ve Aktar</span>
+                    </button>
+                    <button type="button" id="btnClearStagingList" class="btn btn-outline btn-sm">Taslakları Temizle</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Boş Durum -->
+              <div id="stagingEmptyState" class="empty-state" style="padding: 30px 20px;">
+                <div class="empty-icon">
+                  <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                    <polyline points="14 2 14 8 20 8"></polyline>
+                    <line x1="16" y1="13" x2="8" y2="13"></line>
+                    <line x1="16" y1="17" x2="8" y2="17"></line>
+                    <polyline points="10 9 9 9 8 9"></polyline>
+                  </svg>
+                </div>
+                <h3>Taslak Soru Bulunmuyor</h3>
+                <p>Sol taraftaki arşivden bir PDF kitapçığı seçip <strong>"Otomatik Soruları Çıkar"</strong> butonuna bastığınızda bulunan sorular insan denetimi için buraya aktarılır.</p>
+              </div>
+
+              <!-- Taslak Soru Kartları Listesi -->
+              <div id="stagingCardsList" class="staging-cards-list" style="display: none;"></div>
+            </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Yanlışlarım -->
+      <section id="section-mistakes" class="view-section">
+        <header class="section-header">
+          <h1 class="page-title">Yanlışlarım</h1>
+          <p class="page-subtitle">Son denemesinde yanlış işaretlenen sorular</p>
+        </header>
+
+        <div class="info-alert-banner">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="16" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+          </svg>
+          <div>
+            <strong>Liste Güncelleme Kuralı:</strong> Bu sayfada yalnızca <em>en son denemesi yanlış olan</em> sorular gösterilir. Soruyu tekrar çözüp doğru yanıtladığınızda otomatik olarak listeden çıkar. "Listeden Kaldır" seçeneği geçmiş deneme istatistiklerinizi silmeden soruyu bu listeden gizler.
+          </div>
+        </div>
+
+        <div id="mistakesEmptyState" class="empty-state">
+          <div class="empty-icon">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+              <polyline points="22 4 12 14.01 9 11.01"></polyline>
+            </svg>
+          </div>
+          <h2>Kayıtlı Yanlış Soru Bulunmuyor</h2>
+          <p>Tebrikler! Son denemesinde yanlış çözülmüş soru bulunmuyor veya çözülen tüm sorular doğru yanıtlandı.</p>
+        </div>
+
+        <div id="mistakesList" class="items-list" style="display: none;"></div>
+      </section>
+
+      <!-- 4. Favorilerim -->
+      <section id="section-favorites" class="view-section">
+        <header class="section-header">
+          <h1 class="page-title">Favorilerim</h1>
+          <p class="page-subtitle">Önemli bularak yıldızladığınız sorular</p>
+        </header>
+
+        <div id="favoritesEmptyState" class="empty-state">
+          <div class="empty-icon">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+          </div>
+          <h2>Henüz Favori Soru Eklenmedi</h2>
+          <p>Soru çözerken sağ üstteki yıldız ikonuna tıklayarak beğendiğiniz veya tekrar etmek istediğiniz soruları buraya ekleyebilirsiniz.</p>
+        </div>
+
+        <div id="favoritesList" class="items-list" style="display: none;"></div>
+      </section>
+
+      <!-- 5. İstatistikler -->
+      <section id="section-statistics" class="view-section">
+        <header class="section-header">
+          <h1 class="page-title">İstatistikler</h1>
+          <p class="page-subtitle">Gerçek çözüm denemelerinizden hesaplanan başarı analizleri</p>
+        </header>
+
+        <div id="statsEmptyState" class="empty-state">
+          <div class="empty-icon">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+              <line x1="18" y1="20" x2="18" y2="10"></line>
+              <line x1="12" y1="20" x2="12" y2="4"></line>
+              <line x1="6" y1="20" x2="6" y2="14"></line>
+            </svg>
+          </div>
+          <h2>Henüz Kayıtlı Deneme Verisi Yok</h2>
+          <p>Soru Çöz bölümünden soruları çözdükçe başarı oranınız, ders ve konu bazlı performans istatistikleriniz burada hesaplanacaktır.</p>
+        </div>
+
+        <div id="statsContent" style="display: none;">
+          <!-- 4 Özet Kartı -->
+          <div class="stats-summary-grid">
+            <div class="stat-card">
+              <div class="stat-card-title">Toplam Deneme</div>
+              <div class="stat-card-value" id="statTotalAttempts">0</div>
+              <div class="stat-card-sub" id="statTotalTime">0 dk harcandı</div>
+            </div>
+            <div class="stat-card success">
+              <div class="stat-card-title">Doğru Cevaplar</div>
+              <div class="stat-card-value text-success" id="statCorrectAttempts">0</div>
+              <div class="stat-card-sub">Tam isabet</div>
+            </div>
+            <div class="stat-card danger">
+              <div class="stat-card-title">Yanlış Cevaplar</div>
+              <div class="stat-card-value text-danger" id="statIncorrectAttempts">0</div>
+              <div class="stat-card-sub">Geliştirilecek alanlar</div>
+            </div>
+            <div class="stat-card accent">
+              <div class="stat-card-title">Başarı Yüzdesi</div>
+              <div class="stat-card-value text-accent" id="statSuccessRate">%0</div>
+              <div class="stat-card-sub">Genel ortalama</div>
+            </div>
+          </div>
+
+          <!-- Ders Bazlı Tablo -->
+          <div class="table-card">
+            <div class="table-card-header">
+              <h3>Ders Bazında Başarı Durumu</h3>
+              <p>Çözülen soruların ders dağılımı</p>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Sınav Türü</th>
+                    <th>Ders</th>
+                    <th>Toplam Deneme</th>
+                    <th>Doğru</th>
+                    <th>Yanlış</th>
+                    <th>Başarı Oranı</th>
+                  </tr>
+                </thead>
+                <tbody id="statsBySubjectBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Konu Bazlı Tablo -->
+          <div class="table-card">
+            <div class="table-card-header">
+              <h3>Konu Bazında Başarı Durumu</h3>
+              <p>Hata analizi ve konu performansları</p>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Ders</th>
+                    <th>Konu</th>
+                    <th>Toplam Deneme</th>
+                    <th>Doğru</th>
+                    <th>Yanlış</th>
+                    <th>Başarı Oranı</th>
+                  </tr>
+                </thead>
+                <tbody id="statsByTopicBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Soru Çözüm Modal Penceresi (Yanlışlarım & Favorilerim İçin) -->
+      <div id="questionModal" class="modal-backdrop" style="display: none;">
+        <div class="modal-dialog">
+          <div class="modal-header">
+            <div class="modal-badges">
+              <span class="meta-badge" id="modalBadgeExam">TYT</span>
+              <span class="meta-badge" id="modalBadgeYear">2024</span>
+              <span class="meta-badge" id="modalBadgeSubject">Türkçe</span>
+              <span class="meta-badge-subtle" id="modalBadgeTopic">Konu</span>
+              <span class="meta-badge-subtle" id="modalBadgeSource" style="display: none;"></span>
+            </div>
+            <button id="btnCloseModal" class="btn-close-modal" title="Kapat">&times;</button>
+          </div>
+          <div class="modal-body">
+            <div class="question-text" id="modalQuestionText"></div>
+            <!-- Modal Soru Şekil / Grafik Alanı (Phase 15) -->
+            <div class="question-figure-container" id="modalQuestionFigureContainer" style="display: none;">
+              <img id="modalQuestionFigureImg" class="question-figure-img" alt="Soru Şekil veya Grafiği">
+            </div>
+            <div class="question-options" id="modalQuestionOptions"></div>
+
+            <div class="answer-feedback" id="modalAnswerFeedback" style="display: none;">
+              <div class="feedback-banner" id="modalFeedbackBanner">
+                <div class="feedback-icon" id="modalFeedbackIcon"></div>
+                <div class="feedback-text" id="modalFeedbackText"></div>
+              </div>
+              <div class="solution-box" id="modalSolutionBox" style="display: none;">
+                <div class="solution-title">Çözüm ve Açıklama</div>
+                <div class="solution-content" id="modalSolutionContent"></div>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button id="modalBtnSubmit" class="btn btn-primary" disabled>Cevapla</button>
+            <button id="modalBtnRetry" class="btn btn-secondary" style="display: none;">Tekrar Çöz</button>
+            <button id="modalBtnClose" class="btn btn-outline">Kapat</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- PDF Kitapçığı Yükleme Modalı -->
+      <div id="pdfUploadModal" class="modal-backdrop" style="display: none;">
+        <div class="modal-dialog">
+          <div class="modal-header">
+            <h3 class="modal-title">PDF Soru Kitapçığı Ekle</h3>
+            <button id="btnClosePdfModal" class="btn-close-modal" title="Kapat">&times;</button>
+          </div>
+          <div class="modal-body">
+            <!-- Dosya Seçim Alanı -->
+            <div class="file-pick-box">
+              <button id="btnSelectPdfFile" class="btn btn-secondary">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="17 8 12 3 7 8"></polyline>
+                  <line x1="12" y1="3" x2="12" y2="15"></line>
+                </svg>
+                <span>Bilgisayardan PDF Seç...</span>
+              </button>
+              <div id="selectedPdfInfo" class="selected-file-info" style="display: none;">
+                <div class="selected-file-name" id="selectedPdfName">dosya.pdf</div>
+                <div class="selected-file-size" id="selectedPdfSize">0 KB</div>
+              </div>
+            </div>
+
+            <!-- Meta Bilgi Formu -->
+            <div class="form-grid">
+              <div class="filter-group">
+                <label for="pdfExamType" class="filter-label">Sınav Türü *</label>
+                <select id="pdfExamType" class="filter-select">
+                  <option value="">Seçiniz...</option>
+                  <option value="YKS">YKS</option>
+                  <option value="KPSS">KPSS</option>
+                  <option value="MSU">MSÜ</option>
+                  <option value="DGS">DGS</option>
+                  <option value="ALES">ALES</option>
+                </select>
+              </div>
+
+              <div class="filter-group">
+                <label for="pdfYear" class="filter-label">Yıl *</label>
+                <input id="pdfYear" type="number" class="form-input" min="2000" max="2100" placeholder="Örn: 2024">
+              </div>
+
+              <div class="filter-group">
+                <label for="pdfSession" class="filter-label">Oturum (Varsa)</label>
+                <input id="pdfSession" type="text" class="form-input" placeholder="Örn: TYT, AYT veya Lisans">
+              </div>
+
+              <div class="filter-group">
+                <label for="pdfTitle" class="filter-label">Kitapçık Başlığı *</label>
+                <input id="pdfTitle" type="text" class="form-input" placeholder="Örn: 2024 YKS TYT Temel Soru Kitapçığı">
+              </div>
+            </div>
+
+            <div class="filter-group">
+              <label for="pdfNotes" class="filter-label">Kaynak ve Notlar (İsteğe Bağlı)</label>
+              <textarea id="pdfNotes" class="form-textarea" rows="2" placeholder="ÖSYM resmi web sitesinden indirilen orijinal kitapçık..."></textarea>
+            </div>
+
+            <div id="pdfUploadStatus" class="form-status" style="display: none;"></div>
+          </div>
+          <div class="modal-footer">
+            <button id="btnSavePdfArchive" class="btn btn-primary" disabled>Arşive Kaydet</button>
+            <button id="btnCancelPdfModal" class="btn btn-outline">İptal</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6. Ayarlar -->
+      <section id="section-settings" class="view-section">
+        <header class="section-header">
+          <h1 class="page-title">Ayarlar</h1>
+          <p class="page-subtitle">Uygulama tercihleri ve sistem bilgileri</p>
+        </header>
+        <div class="settings-list">
+          <div class="settings-card">
+            <div class="settings-card-header">
+              <h3>Uygulama Bilgileri</h3>
+              <p>Çalışma modu ve platform detayları</p>
+            </div>
+            <div class="settings-card-body">
+              <div class="setting-item">
+                <span class="setting-label">Uygulama Adı</span>
+                <span class="setting-val">ÖSYM Soru Merkezi</span>
+              </div>
+              <div class="setting-item">
+                <span class="setting-label">Versiyon</span>
+                <span class="setting-val" id="settingsAppVersion">1.0.0</span>
+              </div>
+              <div class="setting-item">
+                <span class="setting-label">Çalışma Modu</span>
+                <span class="setting-val badge-success">Tamamen Çevrimdışı (Offline)</span>
+              </div>
+              <div class="setting-item">
+                <span class="setting-label">Veritabanı Durumu</span>
+                <span class="setting-val badge-neutral" id="dbStatusBadge">SQLite Bağlantısı Kontrol Ediliyor...</span>
+              </div>
+              <div class="setting-item">
+                <span class="setting-label">Güvenlik Durumu</span>
+                <span class="setting-val badge-success">Sandbox Aktif, contextIsolation Açık</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Depolama Yönetimi Kartı -->
+          <div class="settings-card">
+            <div class="settings-card-header section-header-flex">
+              <div>
+                <h3>Depolama Yönetimi</h3>
+                <p>Veritabanı, PDF arşivi, soru görselleri ve yedeklerin yerleşimi</p>
+              </div>
+              <div style="display: flex; gap: 8px;">
+                <button id="btnRefreshStorageStats" class="btn btn-outline" style="font-size: 12px; padding: 6px 12px;" title="Depolama İstatistiklerini Yeniden Ölç">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M23 4v6h-6"></path>
+                    <path d="M1 20v-6h6"></path>
+                    <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+                  </svg>
+                  <span>Yenile</span>
+                </button>
+                <button id="btnOpenStorageFolder" class="btn btn-outline" style="font-size: 12px; padding: 6px 12px;">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                  </svg>
+                  <span>Veri Klasörünü Aç</span>
+                </button>
+              </div>
+            </div>
+            <div class="settings-card-body">
+              <div class="setting-item">
+                <span class="setting-label">Ana Veri Klasörü</span>
+                <span class="setting-val" id="storageDataRoot">data</span>
+              </div>
+
+              <!-- D: Diski Kapasite & Boş Alan Göstergesi -->
+              <div class="storage-drive-box">
+                <div class="storage-drive-header">
+                  <span id="storageDriveLabel">D: Sürücüsü Depolama Alanı</span>
+                  <span id="storageDriveUsageText">Hesaplanıyor...</span>
+                </div>
+                <div class="storage-progress-bar">
+                  <div class="storage-progress-fill" id="storageDriveProgress" style="width: 0%;"></div>
+                </div>
+                <div class="storage-drive-sub" id="storageDriveSub">Toplam: - | Boş: -</div>
+              </div>
+
+              <div class="setting-item">
+                <span class="setting-label">Veritabanı Dosyası (SQLite)</span>
+                <span class="setting-val" id="storageDbSize">Hesaplanıyor...</span>
+              </div>
+
+              <div class="setting-item">
+                <span class="setting-label">PDF Kitapçık Arşivi</span>
+                <span class="setting-val" id="storagePdfSize">Hesaplanıyor...</span>
+              </div>
+
+              <div class="setting-item">
+                <span class="setting-label">Soru Görselleri</span>
+                <span class="setting-val" id="storageImagesSize">Hesaplanıyor...</span>
+              </div>
+
+              <div class="setting-item">
+                <span class="setting-label">Yedekler (Backups)</span>
+                <span class="setting-val" id="storageBackupsSize">Hesaplanıyor...</span>
+              </div>
+
+              <div class="setting-item">
+                <span class="setting-label">Geçici Dosyalar (Temp)</span>
+                <span class="setting-val" id="storageTempSize">Hesaplanıyor...</span>
+              </div>
+
+              <div class="setting-item">
+                <span class="setting-label">Toplam Veri Boyutu</span>
+                <span class="setting-val" id="storageTotalDataSize">Hesaplanıyor...</span>
+              </div>
+
+              <div class="setting-item">
+                <span class="setting-label">Depolama Durumu</span>
+                <span class="setting-val badge-success" id="storageAlertBadge">Yeterli Alan Mevcut</span>
+              </div>
+
+              <!-- Düşük Alan Uyarısı -->
+              <div id="storageLowSpaceWarning" class="duplicate-warning-banner" style="display: none; margin-top: 10px;">
+                <div class="duplicate-warning-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                    <line x1="12" y1="9" x2="12" y2="13"></line>
+                    <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                  </svg>
+                </div>
+                <div class="duplicate-warning-content">
+                  <strong>Düşük Disk Alanı Uyarısı</strong>
+                  <p id="storageLowSpaceText">Hedef sürücüde kullanılabilir boş alan kritik seviyeye yaklaştı (%10 veya 5 GB altı). Lütfen diskte yer açınız.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Güvenli Yedekleme ve Geri Yükleme Kartı (Phase 14) -->
+          <div class="settings-card">
+            <div class="settings-card-header section-header-flex">
+              <div>
+                <h3>Yedekleme ve Geri Yükleme</h3>
+                <p>Veritabanı, PDF arşivi ve soru görsellerinin güvenli SQLite WAL uyumlu yedekleri</p>
+              </div>
+              <div style="display: flex; gap: 8px;">
+                <button id="btnRefreshBackupsList" class="btn btn-outline" style="font-size: 12px; padding: 6px 12px;" title="Yedek Listesini Yenile">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M23 4v6h-6"></path>
+                    <path d="M1 20v-6h6"></path>
+                    <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+                  </svg>
+                  <span>Yenile</span>
+                </button>
+                <button id="btnCreateBackup" class="btn btn-primary" style="font-size: 12px; padding: 6px 12px;">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+                    <polyline points="17 21 17 13 7 13 7 21"></polyline>
+                    <polyline points="7 3 7 8 15 8"></polyline>
+                  </svg>
+                  <span>Şimdi Yedek Al</span>
+                </button>
+              </div>
+            </div>
+            <div class="settings-card-body">
+              <div class="setting-item">
+                <span class="setting-label">Son Başarılı Yedekleme</span>
+                <span class="setting-val badge-neutral" id="lastBackupDateText">Henüz yedek alınmadı</span>
+              </div>
+
+              <!-- İşlem Durum Bildirimi -->
+              <div id="backupActionStatus" class="form-status" style="display: none; margin-bottom: 12px;"></div>
+
+              <div style="font-size: 12px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; margin-top: 8px; margin-bottom: 8px;">
+                Mevcut Yedekler
+              </div>
+
+              <!-- Yedekler Listesi -->
+              <div id="backupsListContainer" class="backups-list" style="display: flex; flex-direction: column; gap: 8px;">
+                <!-- Dinamik yedek öğeleri buraya yüklenecek -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Akıllı Depolama Tahmini Kartı (Aşama 1) -->
+          <div class="settings-card">
+            <div class="settings-card-header section-header-flex">
+              <div>
+                <h3>Yeni İçerik Depolama Tahmini</h3>
+                <p>Eklenecek PDF kitapçıkları ve soruların disk alanı gereksinimlerini önceden simüle edin</p>
+              </div>
+              <div style="display: flex; gap: 8px;">
+                <button id="btnSelectEstimatePdfs" class="btn btn-primary" style="font-size: 12px; padding: 6px 12px;">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="17 8 12 3 7 8"></polyline>
+                    <line x1="12" y1="3" x2="12" y2="15"></line>
+                  </svg>
+                  <span>Tahmin İçin PDF Seç...</span>
+                </button>
+                <button id="btnClearEstimate" class="btn btn-outline" style="font-size: 12px; padding: 6px 12px; display: none;">
+                  <span>Temizle</span>
+                </button>
+              </div>
+            </div>
+            <div class="settings-card-body">
+              <!-- Dosya Seçilmedi Durumu -->
+              <div id="estimateEmptyState" class="estimate-placeholder-box">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="opacity: 0.6; margin-bottom: 6px;">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="16" y1="13" x2="8" y2="13"></line>
+                  <line x1="16" y1="17" x2="8" y2="17"></line>
+                </svg>
+                <div style="font-weight: 600; font-size: 13.5px; color: var(--text-primary);">Henüz Tahmin İçin Dosya Seçilmedi</div>
+                <div style="font-size: 12px; color: var(--text-muted); max-width: 480px; margin-top: 4px; line-height: 1.5;">
+                  Eklemeyi planladığınız bir veya birden fazla ÖSYM soru kitapçığı PDF'ini seçtiğinizde; gerçek dosya boyutu, tahmini soru sayısı, SQLite büyümesi ve soru görselleri için gereken alan aralık olarak hesaplanır.
+                </div>
+              </div>
+
+              <!-- Seçilen Dosyalar ve Tahmin Detayları (Dinamik) -->
+              <div id="estimateResultContainer" style="display: none; flex-direction: column; gap: 14px;">
+                <!-- Seçilen Dosyalar Listesi -->
+                <div class="estimate-files-list">
+                  <div class="estimate-files-header">
+                    <span id="estimateFilesCountText">Seçilen Dosyalar (0)</span>
+                    <span id="estimateFilesTotalSize" style="font-weight: 600; color: #60a5fa;">0 MB</span>
+                  </div>
+                  <div id="estimateFilesListItems" class="estimate-files-items"></div>
+                </div>
+
+                <!-- Tahmin Özet Grid'i -->
+                <div class="estimate-metrics-grid">
+                  <div class="estimate-metric-card">
+                    <div class="estimate-metric-label">1. Planlanan PDF Boyutu</div>
+                    <div class="estimate-metric-value" id="estPlannedPdfSize">0 MB</div>
+                    <div class="estimate-metric-sub" id="estPdfDetails">Gerçek dosya ölçümü</div>
+                  </div>
+
+                  <div class="estimate-metric-card">
+                    <div class="estimate-metric-label">2. Yeni Sorular İçin SQLite</div>
+                    <div class="estimate-metric-value" id="estDbSizeRange">0 MB</div>
+                    <div class="estimate-metric-sub" id="estQuestionsCountRange">0 - 0 Soru</div>
+                  </div>
+
+                  <div class="estimate-metric-card">
+                    <div class="estimate-metric-label">3. Yeni Soru Görselleri</div>
+                    <div class="estimate-metric-value" id="estImagesSizeRange">0 MB</div>
+                    <div class="estimate-metric-sub" id="estImagesCountRange">%20-45 görsel olasılığı</div>
+                  </div>
+
+                  <div class="estimate-metric-card highlight">
+                    <div class="estimate-metric-label">4. Tahmini Toplam Ek Kullanım</div>
+                    <div class="estimate-metric-value highlight" id="estTotalUsageRange">0 MB</div>
+                    <div class="estimate-metric-sub">PDF + SQLite + Görseller</div>
+                  </div>
+                </div>
+
+                <!-- Disk Etkisi & Güvenilirlik -->
+                <div class="estimate-disk-impact-box">
+                  <div class="setting-item" style="border: none; padding: 4px 0;">
+                    <span class="setting-label">5. İşlem Tamamlandığında Tahmini Boş Disk Alanı</span>
+                    <span class="setting-val" id="estPostFreeSpace" style="font-weight: 700; color: #34d399;">-</span>
+                  </div>
+                  <div class="setting-item" style="border: none; padding: 4px 0;">
+                    <span class="setting-label">6. Tahmin Güvenilirlik Düzeyi & Belirsizlik Payı</span>
+                    <span class="setting-val badge-neutral" id="estConfidenceBadge">-</span>
+                  </div>
+                  <div class="estimate-methodology-note" id="estMethodologyText"></div>
+                </div>
+
+                <!-- Son İşlem Gerçekleşen vs Tahmin Karşılaştırması -->
+                <div id="estimateComparisonBox" class="estimate-comparison-card" style="display: none;">
+                  <div class="estimate-comparison-header">
+                    <strong>Son İşlem Karşılaştırması (Tahmin vs Gerçekleşen)</strong>
+                    <span id="estComparisonAccuracyBadge" class="badge-success">Uyumlu</span>
+                  </div>
+                  <div id="estComparisonDetails" style="font-size: 12px; color: var(--text-secondary); margin-top: 4px; line-height: 1.4;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Soru İnceleme ve Onaylama Modalı (Phase 6) -->
+      <div id="extractReviewModal" class="modal-backdrop" style="display: none;">
+        <div class="modal-dialog" style="max-width: 620px;">
+          <div class="modal-header">
+            <h3 class="modal-title">Soru Kayıt Özeti ve Onay</h3>
+            <button id="btnCloseReviewModal" class="btn-close-modal" title="Kapat">&times;</button>
+          </div>
+          <div class="modal-body">
+            <p style="font-size: 13px; color: var(--text-muted); margin: 0;">
+              Lütfen veritabanına kaydetmeden önce aşağıdaki bilgileri ve doğru cevap seçimini dikkatle kontrol edin.
+            </p>
+
+            <div class="review-summary-box">
+              <div class="review-meta-row">
+                <span class="meta-badge" id="revBadgeExam">YKS</span>
+                <span class="meta-badge" id="revBadgeSubject">Türkçe</span>
+                <span class="meta-badge-subtle" id="revBadgeTopic">Konu Belirtilmedi</span>
+                <span class="meta-badge-subtle" id="revBadgePos">Soru: #1 (Sayfa 1)</span>
+              </div>
+
+              <div class="review-question-text" id="revQuestionText"></div>
+
+              <div class="review-options-list" id="revOptionsList"></div>
+
+              <div id="revSolutionBox" style="display: none; font-size: 13px; color: var(--text-secondary); background: rgba(255,255,255,0.02); padding: 10px; border-radius: var(--radius-sm);">
+                <strong>Çözüm Açıklaması:</strong>
+                <p id="revSolutionText" style="margin: 4px 0 0 0;"></p>
+              </div>
+
+              <div id="revDuplicateNotice" class="duplicate-warning-banner" style="display: none;">
+                <div class="duplicate-warning-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                    <line x1="12" y1="9" x2="12" y2="13"></line>
+                    <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                  </svg>
+                </div>
+                <div class="duplicate-warning-content">
+                  <strong>Dikkat: Bu soru numarası ve sayfasında daha önce bir soru kaydedilmiş!</strong>
+                  <p>Yine de onaylarsanız bu soru ikinci bir kayıt olarak eklenecektir.</p>
+                </div>
+              </div>
+            </div>
+
+            <div id="reviewModalStatus" class="form-status" style="display: none;"></div>
+          </div>
+          <div class="modal-footer">
+            <button id="btnConfirmSaveExtracted" class="btn btn-primary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              <span>Onayla ve Veritabanına Kaydet</span>
+            </button>
+            <button id="btnCancelReviewModal" class="btn btn-outline">Düzenlemeye Geri Dön</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Yeni Ders Ekleme Modalı (Phase 6) -->
+      <div id="newSubjectModal" class="modal-backdrop" style="display: none;">
+        <div class="modal-dialog" style="max-width: 440px;">
+          <div class="modal-header">
+            <h3 class="modal-title">Yeni Ders Ekle</h3>
+            <button id="btnCloseNewSubjectModal" class="btn-close-modal" title="Kapat">&times;</button>
+          </div>
+          <div class="modal-body">
+            <div class="filter-group">
+              <label for="newSubjectExamType" class="filter-label">Sınav Türü *</label>
+              <select id="newSubjectExamType" class="filter-select">
+                <option value="YKS">YKS</option>
+                <option value="TYT">TYT</option>
+                <option value="AYT">AYT</option>
+                <option value="KPSS">KPSS</option>
+                <option value="MSU">MSÜ</option>
+                <option value="DGS">DGS</option>
+                <option value="ALES">ALES</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label for="newSubjectName" class="filter-label">Ders Adı *</label>
+              <input type="text" id="newSubjectName" class="form-input" placeholder="Örn: Fizik, Coğrafya, vb.">
+            </div>
+            <div id="newSubjectStatus" class="form-status" style="display: none;"></div>
+          </div>
+          <div class="modal-footer">
+            <button id="btnSaveNewSubject" class="btn btn-primary">Dersi Ekle</button>
+            <button id="btnCancelNewSubjectModal" class="btn btn-outline">İptal</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Yeni Konu Ekleme Modalı (Phase 6) -->
+      <div id="newTopicModal" class="modal-backdrop" style="display: none;">
+        <div class="modal-dialog" style="max-width: 440px;">
+          <div class="modal-header">
+            <h3 class="modal-title">Yeni Konu Ekle</h3>
+            <button id="btnCloseNewTopicModal" class="btn-close-modal" title="Kapat">&times;</button>
+          </div>
+          <div class="modal-body">
+            <div class="filter-group">
+              <label class="filter-label">Bağlı Ders</label>
+              <input type="text" id="newTopicSubjectDisplay" class="form-input" disabled>
+            </div>
+            <div class="filter-group">
+              <label for="newTopicName" class="filter-label">Konu Adı *</label>
+              <input type="text" id="newTopicName" class="form-input" placeholder="Örn: Paragrafta Anlam, Kümeler, vb.">
+            </div>
+            <div id="newTopicStatus" class="form-status" style="display: none;"></div>
+          </div>
+          <div class="modal-footer">
+            <button id="btnSaveNewTopic" class="btn btn-primary">Konuyu Ekle</button>
+            <button id="btnCancelNewTopicModal" class="btn btn-outline">İptal</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Soru Düzenleme Modalı (Phase 13) -->
+      <div id="manageEditModal" class="modal-backdrop" style="display: none;">
+        <div class="modal-dialog" style="max-width: 680px;">
+          <div class="modal-header">
+            <h3 class="modal-title" id="manageEditModalTitle">Soruyu Düzenle</h3>
+            <button id="btnCloseManageEditModal" class="btn-close-modal" title="Kapat">&times;</button>
+          </div>
+          <div class="modal-body" style="display: flex; flex-direction: column; gap: 14px; max-height: 75vh; overflow-y: auto; padding-right: 6px;">
+            <input type="hidden" id="editQuestionId">
+
+            <!-- Sınav Türü ve Yıl -->
+            <div class="form-grid">
+              <div class="filter-group">
+                <label for="editExamType" class="filter-label">Sınav Türü *</label>
+                <select id="editExamType" class="filter-select">
+                  <option value="KPSS">KPSS</option>
+                  <option value="YKS">YKS (TYT / AYT)</option>
+                  <option value="TYT">TYT</option>
+                  <option value="AYT">AYT</option>
+                  <option value="MSU">MSÜ</option>
+                  <option value="DGS">DGS</option>
+                  <option value="ALES">ALES</option>
+                </select>
+              </div>
+              <div class="filter-group">
+                <label for="editExamYear" class="filter-label">Sınav Yılı</label>
+                <input type="number" id="editExamYear" class="form-input" min="2000" max="2100">
+              </div>
+              <div class="filter-group">
+                <label for="editDifficulty" class="filter-label">Zorluk Seviyesi</label>
+                <select id="editDifficulty" class="filter-select">
+                  <option value="1">1 (Çok Kolay)</option>
+                  <option value="2">2 (Kolay)</option>
+                  <option value="3" selected>3 (Orta)</option>
+                  <option value="4">4 (Zor)</option>
+                  <option value="5">5 (Çok Zor)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Ders, Konu, Alt Konu -->
+            <div class="form-grid">
+              <div class="filter-group">
+                <label for="editSubject" class="filter-label">Ders *</label>
+                <select id="editSubject" class="filter-select"></select>
+              </div>
+              <div class="filter-group">
+                <label for="editTopic" class="filter-label">Konu</label>
+                <select id="editTopic" class="filter-select">
+                  <option value="">Seçiniz...</option>
+                </select>
+              </div>
+              <div class="filter-group">
+                <label for="editSubtopic" class="filter-label">Alt Konu</label>
+                <select id="editSubtopic" class="filter-select">
+                  <option value="">Seçiniz...</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Kaynak Bilgileri -->
+            <div class="form-grid">
+              <div class="filter-group" style="flex: 2;">
+                <label for="editSourcePdf" class="filter-label">Kaynak Kitapçık / PDF Adı</label>
+                <input type="text" id="editSourcePdf" class="form-input">
+              </div>
+              <div class="filter-group" style="flex: 1;">
+                <label for="editPageNumber" class="filter-label">Sayfa No</label>
+                <input type="number" id="editPageNumber" class="form-input" min="1">
+              </div>
+              <div class="filter-group" style="flex: 1;">
+                <label for="editQuestionNumber" class="filter-label">Soru No</label>
+                <input type="number" id="editQuestionNumber" class="form-input" min="1">
+              </div>
+            </div>
+
+            <!-- Soru Metni -->
+            <div class="filter-group">
+              <label for="editQuestionText" class="filter-label">Soru Metni *</label>
+              <textarea id="editQuestionText" class="form-input" rows="4" style="resize: vertical; font-family: inherit; font-size: 13.5px; line-height: 1.5;"></textarea>
+            </div>
+
+            <!-- Soru Görseli (Şekil / Grafik / Harita) (Phase 15) -->
+            <div class="filter-group" id="editFigureGroup">
+              <label class="filter-label">Soru Görseli (Şekil, Tablo veya Grafik)</label>
+              <div id="editFigurePreviewBox" class="figure-preview-row" style="display: none;">
+                <img id="editFigureImg" class="figure-thumbnail" alt="Soru Görseli">
+                <div style="display: flex; flex-direction: column; gap: 6px; flex: 1;">
+                  <span id="editFigureName" style="font-size: 12px; color: var(--text-secondary); word-break: break-all;"></span>
+                  <div style="display: flex; gap: 8px;">
+                    <button type="button" id="btnRemoveEditFigure" class="btn btn-outline btn-sm" style="color: #f87171; padding: 4px 10px;">Görseli Kaldır</button>
+                    <button type="button" id="btnGoCropForEditQuestion" class="btn btn-outline btn-sm" style="color: #38bdf8; padding: 4px 10px;">PDF'ten Yeni Kırp</button>
+                  </div>
+                </div>
+              </div>
+              <div id="editFigureEmptyNotice" style="font-size: 12px; color: var(--text-muted); padding: 8px 0; display: flex; align-items: center; justify-content: space-between;">
+                <span>Bu soruya bağlı bir görsel bulunmuyor.</span>
+                <button type="button" id="btnAddCropForEditQuestion" class="btn btn-outline btn-sm" style="color: #38bdf8; padding: 4px 10px;">+ PDF'ten Görsel Kırp</button>
+              </div>
+              <input type="hidden" id="editImagePath">
+            </div>
+
+            <!-- Seçenekler A-E -->
+            <div class="filter-group">
+              <label class="filter-label">Seçenekler ve Doğru Cevap * (Radyo butonu ile doğru şıkkı seçin)</label>
+              <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 4px;">
+                <div style="display: flex; align-items: center; gap: 10px;">
+                  <input type="radio" name="editCorrectChoice" id="editRadioA" value="A">
+                  <span style="font-weight: 600; width: 20px;">A)</span>
+                  <input type="text" id="editOptionA" class="form-input" style="flex: 1;">
+                </div>
+                <div style="display: flex; align-items: center; gap: 10px;">
+                  <input type="radio" name="editCorrectChoice" id="editRadioB" value="B">
+                  <span style="font-weight: 600; width: 20px;">B)</span>
+                  <input type="text" id="editOptionB" class="form-input" style="flex: 1;">
+                </div>
+                <div style="display: flex; align-items: center; gap: 10px;">
+                  <input type="radio" name="editCorrectChoice" id="editRadioC" value="C">
+                  <span style="font-weight: 600; width: 20px;">C)</span>
+                  <input type="text" id="editOptionC" class="form-input" style="flex: 1;">
+                </div>
+                <div style="display: flex; align-items: center; gap: 10px;">
+                  <input type="radio" name="editCorrectChoice" id="editRadioD" value="D">
+                  <span style="font-weight: 600; width: 20px;">D)</span>
+                  <input type="text" id="editOptionD" class="form-input" style="flex: 1;">
+                </div>
+                <div style="display: flex; align-items: center; gap: 10px;">
+                  <input type="radio" name="editCorrectChoice" id="editRadioE" value="E">
+                  <span style="font-weight: 600; width: 20px;">E)</span>
+                  <input type="text" id="editOptionE" class="form-input" style="flex: 1;">
+                </div>
+              </div>
+            </div>
+
+            <!-- Çözüm Açıklaması -->
+            <div class="filter-group">
+              <label for="editSolutionText" class="filter-label">Çözüm / Açıklama Notu</label>
+              <textarea id="editSolutionText" class="form-input" rows="2" style="resize: vertical; font-family: inherit; font-size: 13px;" placeholder="Varsa sorunun çözüm adımları veya açıklaması..."></textarea>
+            </div>
+
+            <!-- Hata / Durum Bildirimi -->
+            <div id="editModalStatus" class="form-status" style="display: none;"></div>
+          </div>
+          <div class="modal-footer">
+            <button id="btnSaveEditQuestion" class="btn btn-primary">Değişiklikleri Kaydet</button>
+            <button id="btnCancelManageEditModal" class="btn btn-outline">Vazgeç</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Soru Silme Onay Modalı (Phase 13) -->
+      <div id="manageDeleteModal" class="modal-backdrop" style="display: none;">
+        <div class="modal-dialog" style="max-width: 480px;">
+          <div class="modal-header">
+            <h3 class="modal-title" style="color: #f87171;">Soruyu Silme Onayı</h3>
+            <button id="btnCloseManageDeleteModal" class="btn-close-modal" title="Kapat">&times;</button>
+          </div>
+          <div class="modal-body" style="display: flex; flex-direction: column; gap: 12px;">
+            <input type="hidden" id="deleteQuestionId">
+            <div style="font-size: 13.5px; color: var(--text-primary); line-height: 1.5;">
+              Aşağıdaki soruyu veritabanından kalıcı olarak silmek istediğinize emin misiniz?
+            </div>
+            
+            <div class="review-summary-box" style="padding: 12px; background: rgba(0,0,0,0.25); border: 1px solid var(--border-color); border-radius: var(--radius-sm);">
+              <div class="item-card-badges" id="deleteModalBadges" style="margin-bottom: 8px;"></div>
+              <div id="deleteModalTextPreview" style="font-size: 13px; color: var(--text-secondary); line-height: 1.4; max-height: 90px; overflow: hidden; text-overflow: ellipsis;"></div>
+            </div>
+
+            <div class="duplicate-warning-banner" style="background: rgba(239, 68, 68, 0.08); border-color: rgba(239, 68, 68, 0.3);">
+              <div class="duplicate-warning-icon" style="color: #f87171;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                  <line x1="12" y1="9" x2="12" y2="13"></line>
+                  <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                </svg>
+              </div>
+              <div class="duplicate-warning-content" style="font-size: 12px; color: var(--text-secondary); line-height: 1.4;">
+                Bu soru silindiğinde, soruya ait geçmiş deneme kayıtları (`attempts`) ve favori kaydı da veritabanından temizlenecektir. <strong>Orijinal PDF kitapçığı kesinlikle silinmez.</strong>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button id="btnConfirmDeleteQuestion" class="btn btn-danger">Evet, Bu Soruyu Sil</button>
+            <button id="btnCancelManageDeleteModal" class="btn btn-outline">Vazgeç</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Yedek Geri Yükleme Onay Modalı (Phase 14) -->
+      <div id="restoreConfirmModal" class="modal-backdrop" style="display: none;">
+        <div class="modal-dialog" style="max-width: 520px;">
+          <div class="modal-header">
+            <h3 class="modal-title" style="color: #f59e0b;">Yedekten Geri Yükleme Onayı</h3>
+            <button id="btnCloseRestoreModal" class="btn-close-modal" title="Kapat">&times;</button>
+          </div>
+          <div class="modal-body" style="display: flex; flex-direction: column; gap: 12px;">
+            <input type="hidden" id="restoreBackupId">
+            <div style="font-size: 13.5px; color: var(--text-primary); line-height: 1.5;">
+              Bu işlem mevcut veritabanını ve arşivleri seçilen yedeğin durumuna döndürecektir. Devam etmek istiyor musunuz?
+            </div>
+            
+            <div class="review-summary-box" style="padding: 12px; background: rgba(0,0,0,0.25); border: 1px solid var(--border-color); border-radius: var(--radius-sm);">
+              <div style="font-size: 13px; font-weight: 600; color: #60a5fa;" id="restoreModalBackupName">-</div>
+              <div style="font-size: 12px; color: var(--text-muted); margin-top: 4px;" id="restoreModalBackupMeta">-</div>
+            </div>
+
+            <div class="duplicate-warning-banner" style="background: rgba(245, 158, 11, 0.08); border-color: rgba(245, 158, 11, 0.3);">
+              <div class="duplicate-warning-icon" style="color: #f59e0b;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                </svg>
+              </div>
+              <div class="duplicate-warning-content" style="font-size: 12px; color: var(--text-secondary); line-height: 1.4;">
+                <strong>Otomatik Güvenlik Önlemi:</strong> Geri yükleme başlamadan önce mevcut verileriniz için otomatik bir güvenlik yedeği (<code>pre_restore_...</code>) oluşturulacaktır. Geri yüklenecek yedeğin dosya bütünlüğü denetlenmektedir.
+              </div>
+            </div>
+
+            <div id="restoreModalStatus" class="form-status" style="display: none;"></div>
+          </div>
+          <div class="modal-footer">
+            <button id="btnConfirmRestoreBackup" class="btn btn-warning">Geri Yüklemeyi Onayla</button>
+            <button id="btnCancelRestoreModal" class="btn btn-outline">Vazgeç</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Görsel Kırpma Önizleme ve Soruya Bağlama Modalı (Phase 15) -->
+      <div id="cropPreviewModal" class="modal-backdrop" style="display: none;">
+        <div class="modal-dialog" style="max-width: 620px;">
+          <div class="modal-header">
+            <h3 class="modal-title" style="color: #38bdf8;">Kırpılan Görsel Önizleme ve Soruya Bağlama</h3>
+            <button id="btnCloseCropPreviewModal" class="btn-close-modal" title="Kapat">&times;</button>
+          </div>
+          <div class="modal-body" style="display: flex; flex-direction: column; gap: 14px;">
+            <!-- Görsel Önizleme Alanı -->
+            <div class="crop-preview-display-box">
+              <img id="cropPreviewImg" class="crop-preview-image" alt="Kırpılan Görsel Önizleme">
+            </div>
+            <div id="cropPreviewDimensions" style="font-size: 12px; color: var(--text-muted); text-align: center;">-</div>
+
+            <!-- Hedef Soru Seçimi -->
+            <div class="filter-group">
+              <label class="filter-label">Bu Görsel Nereye Bağlansın? *</label>
+              <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 4px;">
+                <label class="radio-card-label" id="lblTargetManualForm">
+                  <input type="radio" name="cropTargetOption" id="radioTargetManualForm" value="manual_form" checked>
+                  <div>
+                    <strong>Soru Aktar (Manuel Form) Ekranına Aktar</strong>
+                    <p style="font-size: 12px; color: var(--text-muted); margin: 2px 0 0 0;">Şu anda doldurmakta olduğunuz soru taslağına bağlanır.</p>
+                  </div>
+                </label>
+
+                <label class="radio-card-label" id="lblTargetExistingQuestion">
+                  <input type="radio" name="cropTargetOption" id="radioTargetExistingQuestion" value="existing_question">
+                  <div style="flex: 1;">
+                    <strong>Kayıtlı Bir Soruya Bağla</strong>
+                    <p style="font-size: 12px; color: var(--text-muted); margin: 2px 0 6px 0;">Veritabanındaki mevcut bir soruya bu şekli ekleyin veya değiştirin.</p>
+                    <select id="cropTargetQuestionSelect" class="filter-select" style="width: 100%;" disabled>
+                      <option value="">-- Hedef Soruyu Seçin --</option>
+                    </select>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <div id="cropPreviewStatus" class="form-status" style="display: none;"></div>
+          </div>
+          <div class="modal-footer">
+            <button id="btnConfirmSaveCrop" class="btn btn-primary">Görseli Kaydet ve Bağla</button>
+            <button id="btnRecrop" class="btn btn-secondary">Yeniden Kırp</button>
+            <button id="btnCancelCropPreview" class="btn btn-outline">Vazgeç</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

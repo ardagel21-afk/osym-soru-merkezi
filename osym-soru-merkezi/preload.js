@@ -1,0 +1,81 @@
+const { contextBridge, ipcRenderer } = require('electron');
+
+contextBridge.exposeInMainWorld('electronAPI', {
+  getVersion: () => ipcRenderer.invoke('app:get-version'),
+  isDesktop: true,
+  db: {
+    healthCheck: () => ipcRenderer.invoke('db:health-check'),
+    getStats: () => ipcRenderer.invoke('db:get-stats'),
+    getDetailedStats: () => ipcRenderer.invoke('db:get-detailed-stats'),
+    getFilterOptions: (filters) => ipcRenderer.invoke('db:get-filter-options', filters),
+    getQuestions: (filters) => ipcRenderer.invoke('db:get-questions', filters),
+    getQuestionById: (payload) => ipcRenderer.invoke('db:get-question-by-id', payload),
+    getMistakes: () => ipcRenderer.invoke('db:get-mistakes'),
+    dismissMistake: (payload) => ipcRenderer.invoke('db:dismiss-mistake', payload),
+    getFavorites: () => ipcRenderer.invoke('db:get-favorites'),
+    toggleFavorite: (payload) => ipcRenderer.invoke('db:toggle-favorite', payload),
+    recordAttempt: (payload) => ipcRenderer.invoke('db:record-attempt', payload),
+    getExams: (filters) => ipcRenderer.invoke('db:get-exams', filters),
+    getSubjects: (filters) => ipcRenderer.invoke('db:get-subjects', filters),
+    getTopics: (subjectId, options) => {
+      const payload = typeof subjectId === 'object' ? subjectId : { subjectId, ...(options || {}) };
+      return ipcRenderer.invoke('db:get-topics', payload);
+    },
+    getSubtopics: (topicId) => ipcRenderer.invoke('db:get-subtopics', { topicId }),
+    createSubject: (payload) => ipcRenderer.invoke('db:create-subject', payload),
+    updateSubject: (payload) => ipcRenderer.invoke('db:update-subject', payload),
+    deleteSubject: (subjectId) => ipcRenderer.invoke('db:delete-subject', { subjectId }),
+    createTopic: (payload) => ipcRenderer.invoke('db:create-topic', payload),
+    updateTopic: (payload) => ipcRenderer.invoke('db:update-topic', payload),
+    deleteTopic: (topicId) => ipcRenderer.invoke('db:delete-topic', { topicId }),
+    updateQuestion: (payload) => ipcRenderer.invoke('question:update', payload),
+    deleteQuestion: (payload) => ipcRenderer.invoke('question:delete', payload),
+    createBackup: (payload) => ipcRenderer.invoke('backup:create', payload),
+    listBackups: (payload) => ipcRenderer.invoke('backup:list', payload),
+    restoreBackup: (payload) => ipcRenderer.invoke('backup:restore', payload),
+  },
+  backup: {
+    create: (payload) => ipcRenderer.invoke('backup:create', payload),
+    list: (payload) => ipcRenderer.invoke('backup:list', payload),
+    restore: (payload) => ipcRenderer.invoke('backup:restore', payload),
+  },
+  classifier: {
+    classifyQuestion: (payload) => ipcRenderer.invoke('classifier:classify-question', payload),
+  },
+  questions: {
+    checkDuplicate: (payload) => ipcRenderer.invoke('question:check-duplicate', payload),
+    create: (payload) => ipcRenderer.invoke('question:create', payload),
+    batchCreate: (payload) => ipcRenderer.invoke('question:batch-create', payload),
+    update: (payload) => ipcRenderer.invoke('question:update', payload),
+    delete: (payload) => ipcRenderer.invoke('question:delete', payload),
+  },
+  pdf: {
+    selectFile: () => ipcRenderer.invoke('pdf:select-file'),
+    addToArchive: (payload) => ipcRenderer.invoke('pdf:add-to-archive', payload),
+    getArchives: () => ipcRenderer.invoke('pdf:get-archives'),
+    getArchiveById: (archiveId) => ipcRenderer.invoke('pdf:get-archive-by-id', { archiveId }),
+    deleteArchive: (archiveId) => ipcRenderer.invoke('pdf:delete-archive', { archiveId }),
+    openFile: (archiveId) => ipcRenderer.invoke('pdf:open-file', { archiveId }),
+    getFileBuffer: (archiveId) => ipcRenderer.invoke('pdf:get-file-buffer', { archiveId }),
+    autoExtract: (payload) => ipcRenderer.invoke('pdf:auto-extract', payload),
+  },
+  storage: {
+    getStats: (options) => ipcRenderer.invoke('storage:get-stats', options),
+    openFolder: () => ipcRenderer.invoke('storage:open-folder'),
+    estimateContent: (payload) => ipcRenderer.invoke('storage:estimate-content', payload),
+    selectEstimatePdfs: () => ipcRenderer.invoke('storage:select-estimate-pdfs'),
+    compareEstimation: () => ipcRenderer.invoke('storage:compare-estimation'),
+  },
+  ocr: {
+    isReady: () => ipcRenderer.invoke('ocr:is-ready'),
+    recognizePage: (payload) => ipcRenderer.invoke('ocr:recognize-page', payload),
+    cancel: () => ipcRenderer.invoke('ocr:cancel'),
+    resetCancel: () => ipcRenderer.invoke('ocr:reset-cancel'),
+  },
+  images: {
+    saveCrop: (payload) => ipcRenderer.invoke('images:save-crop', payload),
+    getDataUrl: (payload) => ipcRenderer.invoke('images:get-data-url', payload),
+    attachToQuestion: (payload) => ipcRenderer.invoke('images:attach-to-question', payload),
+    removeFromQuestion: (payload) => ipcRenderer.invoke('images:remove-from-question', payload),
+  },
+});

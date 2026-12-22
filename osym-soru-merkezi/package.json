@@ -1,0 +1,82 @@
+{
+  "name": "osym-soru-merkezi",
+  "version": "1.0.0",
+  "description": "ÖSYM Soru Merkezi Masaüstü Uygulaması",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node tests/db.test.js && electron . --test",
+    "test:db": "node tests/db.test.js",
+    "test:ui": "electron . --test",
+    "test:packaged": "node tests/packaged.test.js",
+    "pack:dir": "electron-builder --win --dir --x64",
+    "pack:portable": "electron-builder --win portable --x64",
+    "pack": "electron-builder --win --x64"
+  },
+  "build": {
+    "appId": "com.osym.sorumerkezi",
+    "productName": "OSYM-Soru-Merkezi",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/**/*",
+      "renderer/**/*",
+      "!data/**/*",
+      "!tests/**/*",
+      "!temp_*/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "resources/tessdata",
+        "to": "tessdata",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ],
+    "asar": true,
+    "asarUnpack": [
+      "**/node_modules/better-sqlite3/**"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "dir",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "portable": {
+      "artifactName": "${productName}-Portable-${version}.${ext}",
+      "requestExecutionLevel": "user"
+    }
+  },
+  "keywords": [
+    "osym",
+    "soru-cozumu",
+    "masaustu",
+    "electron"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^44.9.0",
+    "electron-builder": "^26.15.3"
+  },
+  "dependencies": {
+    "better-sqlite3": "^13.0.3",
+    "pdfjs-dist": "^6.4.299",
+    "tesseract.js": "^7.0.0"
+  }
+}
